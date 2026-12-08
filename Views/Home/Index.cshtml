@@ -1,0 +1,61 @@
+﻿@model Url_Shortner.Models.ShortUrl
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white text-center">
+                    <h4>URL Shortener</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form id="shortUrlForm">
+
+                        <div class="mb-3">
+                            <label asp-for="OriginalUrl" class="form-label">
+                                Enter Long URL
+                            </label>
+
+                            <input asp-for="OriginalUrl"
+                                   class="form-control"
+                                   placeholder="https://example.com" />
+
+                            <span asp-validation-for="OriginalUrl"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Shorten URL
+                        </button>
+
+                    </form>
+
+                    <div id="resultSection" class="mt-4" style="display:none;">
+
+                        <label class="form-label">Your Short URL</label>
+
+                        <div class="input-group">
+                            <input type="text"
+                                   id="shortUrlResult"
+                                   class="form-control"
+                                   readonly />
+
+                            <button type="button" id="copyUrlBtn" class="btn btn-success">
+                                Copy
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<script src="~/js/urlShortener.js"></script>
